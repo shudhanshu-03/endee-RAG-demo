@@ -1,0 +1,8 @@
+Endee is an open-source vector database designed for AI workloads.
+It supports Retrieval-Augmented Generation (RAG) pipelines, enabling fast similarity search.
+It is built in C++ and optimized for AVX2, AVX512, and ARM Neon architectures.
+Vector databases store dense numeric representations of text, images, or audio.
+RAG combines retrieval with LLM generation to reduce hallucinations in AI answers.
+Endee supports advanced features like Hybrid Search blending dense and sparse signals.
+Endee also supports filtered metadata queries for fine-grained retrieval.
+Developers can interact with Endee via its lightning-fast HTTP API running efficiently on port 8080.
