@@ -33,16 +33,16 @@ INDEX_NAME = "rag_demo_index"
 if st.button("Search") and query:
     with st.spinner("Embedding query and searching Endee..."):
         try:
-            # 1. Embed query
+            # Embed query
             query_vector = model.encode(query).tolist()
             
-            # 2. Search Endee
+            # Search Endee
             results = client.search(INDEX_NAME, query_vector, k=3)
             
             st.success("Retrieved results successfully!")
             st.markdown("### Top Retrieved Contexts")
             
-            # 3. Parse and Display results
+            # Parse and Display results
             # The result format might come as a list of dicts directly, or inside a key.
             # We handle it defensively.
             docs = []

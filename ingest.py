@@ -16,7 +16,7 @@ def main():
     # Connect to Endee
     client = EndeeClient()
     index_name = "rag_demo_index"
-    dim = 384 # all-MiniLM-L6-v2 output dimension
+    dim = 384 
 
     # Create index
     print(f"Creating index '{index_name}' with dimension {dim}...")
@@ -31,7 +31,7 @@ def main():
     embeddings = model.encode(lines)
     for i, (text, emb) in enumerate(zip(lines, embeddings)):
         doc_id = f"doc_{i}"
-        # We store the raw text in the 'meta' field as a JSON string
+        # store the raw text in the 'meta' field as a JSON string
         meta_json = json.dumps({"text": text})
         vectors.append({
             "id": doc_id,

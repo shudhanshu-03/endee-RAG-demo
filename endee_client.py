@@ -36,7 +36,6 @@ class EndeeClient:
             "precision": precision
         }
         response = requests.post(url, headers=self.headers, json=payload)
-        # Endee returns 200 on success, or 409 if already exists. We can ignore 409 if we just want to ensure it works.
         if response.status_code == 200:
             logger.info(f"Index '{index_name}' created successfully.")
             return True

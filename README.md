@@ -2,7 +2,7 @@
 
 This is a complete Retrieval-Augmented Generation (RAG) prototype built using **Endee** — a high-performance open-source vector database. 
 
-## 📖 Project Overview
+## 📖 Project Overview and Problem Statement
 
 Vector databases are essential to modern AI workflows because they provide the "long-term memory" required by large language models (LLMs). This project demonstrates a core AI use case: **Semantic Search and Retrieval (RAG)**.
 
