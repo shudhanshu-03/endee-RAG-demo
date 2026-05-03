@@ -1,4 +1,4 @@
-# Endee RAG Demo — Python Knowledge Base Assistant
+# Endee RAG Assistant — Python Knowledge Base Assistant
 
 <p align="center">
   <img src="https://img.shields.io/badge/Endee-Vector%20DB-6366f1?style=flat-square&logo=database" alt="Endee">
