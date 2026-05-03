@@ -2,3 +2,6 @@ sentence-transformers
 streamlit
 requests
 torch
+google-genai
+python-dotenv
+msgpack

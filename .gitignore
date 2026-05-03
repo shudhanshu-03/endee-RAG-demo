@@ -1,0 +1,9 @@
+# Python cache & venv
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info
+venv/
+
+# Environment files
+.env

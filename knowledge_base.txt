@@ -1,0 +1,55 @@
+endee|Endee is an open-source, high-performance vector database built specifically for AI search and retrieval workloads.
+endee|Endee is implemented in C++ and optimized for modern CPU instruction sets including AVX2, AVX512, ARM NEON, and SVE2.
+endee|Endee exposes a REST HTTP API running on port 8080, making it accessible from any programming language via HTTP requests.
+endee|The core index format used by Endee is called NDD (Nearest-Dimension Data), a highly optimized binary structure for vector storage.
+endee|Endee supports multiple quantization levels: int8, int16, float16, float32, and binary, allowing users to trade off memory vs accuracy.
+endee|Endee's HNSW (Hierarchical Navigable Small World) index enables approximate nearest neighbor search with sub-millisecond latency.
+endee|Endee supports hybrid search by combining dense vector retrieval (HNSW) with sparse inverted index retrieval (BM25-style).
+endee|Payload filtering in Endee allows you to attach metadata to each vector and filter search results by numeric ranges or categorical fields.
+endee|Endee includes a Write-Ahead Log (WAL) to ensure crash durability—no data is lost even if the server crashes mid-write.
+endee|Endee's backup API allows you to snapshot your indexes and restore them, making it suitable for production deployments.
+endee|Endee can be deployed locally by running install.sh with flags like --release --avx2 and then starting the server with run.sh.
+endee|Docker deployment for Endee is supported via docker-compose.yml and a Dockerfile in the infra/ directory.
+endee|Endee's index creation API accepts parameters: index_name, dim (dimensionality), space_type (cosine/l2/dot), and precision (int8/int16/float32).
+endee|Endee uses cosine similarity as the default distance metric, which measures the angle between two vectors regardless of magnitude.
+endee|Endee is licensed under the Apache License 2.0, making it free to use, modify, and distribute in commercial projects.
+endee|The Endee server supports authentication via an Authorization header token, configurable at runtime for secure deployments.
+endee|Endee's sparse retrieval module uses an inverted index implemented in inverted_index.cpp (86KB), enabling term-level precision search.
+endee|Endee is suited for agentic AI applications—it can store agent memory, tool outputs, and past observations for low-latency retrieval.
+endee|Endee's vector storage layer supports external-to-internal ID mapping, allowing you to use your own document IDs (e.g., "doc_42", "article_xyz").
+endee|The Endee community is active on Discord at discord.gg/5HFGqDZQE3, and the official website is endee.io.
+vector_db|A vector database is a specialized database designed to store, index, and query high-dimensional vector embeddings efficiently.
+vector_db|Vector embeddings are numerical representations (arrays of floats) that encode semantic meaning—similar concepts produce nearby vectors in space.
+vector_db|Traditional relational databases like PostgreSQL or MySQL are not designed for high-dimensional vector similarity search and scale poorly for it.
+vector_db|Vector databases power modern AI applications including chatbots, semantic search, recommendation engines, and image similarity search.
+vector_db|The most common similarity metrics in vector databases are cosine similarity, Euclidean (L2) distance, and dot product.
+vector_db|Cosine similarity measures the angle between two vectors; values close to 1.0 indicate high similarity regardless of vector magnitude.
+vector_db|Euclidean (L2) distance measures the straight-line distance between two points in vector space; smaller values mean more similar.
+vector_db|Dot product similarity is often used when embeddings are normalized; it is computationally equivalent to cosine similarity in that case.
+vector_db|Popular vector databases include Endee, Qdrant, Weaviate, Pinecone, Milvus, Chroma, and FAISS (a library rather than a full DB).
+vector_db|Vector databases can store millions or billions of vectors and return the top-k most similar results in milliseconds using approximate search.
+algorithms|HNSW (Hierarchical Navigable Small World) is a graph-based algorithm for Approximate Nearest Neighbor (ANN) search in high-dimensional spaces.
+algorithms|HNSW builds a multi-layer graph where upper layers have long-range connections (for fast traversal) and lower layers have fine-grained local connections.
+algorithms|HNSW offers O(log n) search complexity and is widely regarded as the fastest ANN algorithm for in-memory indexes.
+algorithms|The HNSW parameters M (max connections per node) and ef_construction (beam width during build) control the quality/speed tradeoff.
+algorithms|IVF (Inverted File Index) is an alternative ANN method that clusters vectors into Voronoi cells and only searches a subset of cells per query.
+algorithms|BM25 (Best Match 25) is a classical sparse retrieval algorithm based on term frequency and inverse document frequency (TF-IDF variant).
+algorithms|Hybrid search combines dense vector search (semantic meaning) with sparse BM25 search (exact keyword matching) for better overall retrieval.
+algorithms|Quantization reduces vector precision (e.g., float32 → int8) to save memory and speed up computation, with a small accuracy tradeoff.
+algorithms|Product Quantization (PQ) compresses vectors into compact codes by splitting them into subvectors and encoding each with a codebook.
+algorithms|Beam search in ANN algorithms like HNSW uses a priority queue to explore the most promising graph nodes first, bounding search cost.
+rag|RAG (Retrieval-Augmented Generation) is an AI architecture that retrieves relevant documents before generating a response with an LLM.
+rag|In a RAG pipeline, a user query is first converted to an embedding, then the vector database finds the most semantically similar document chunks.
+rag|The retrieved document chunks are injected into the LLM's prompt as context, allowing it to generate factually grounded answers.
+rag|RAG significantly reduces LLM hallucinations because the model is given explicit evidence to reason from, rather than relying on memorized knowledge.
+rag|Chunking strategy in RAG is critical: chunks that are too large dilute relevance; chunks that are too small lose context. 256–512 tokens is common.
+rag|Re-ranking is an optional RAG step where a cross-encoder model re-scores retrieved chunks for better precision before sending to the LLM.
+rag|RAG is used in enterprise knowledge bases, customer support bots, legal research tools, medical Q&A systems, and code assistants.
+ai_concepts|Large Language Models (LLMs) are neural networks trained on vast text corpora to predict and generate human-like text.
+ai_concepts|Sentence transformers like all-MiniLM-L6-v2 produce 384-dimensional dense embeddings optimized for semantic similarity tasks.
+ai_concepts|The all-MiniLM-L6-v2 model is a lightweight, fast sentence transformer—384 dims, ~22M parameters, ideal for RAG embedding.
+ai_concepts|Google Gemini Flash is a fast, efficient multimodal LLM with a 1M token context window, well-suited for RAG answer synthesis.
+ai_concepts|Prompt engineering is the practice of crafting LLM inputs to elicit accurate, relevant, and well-formatted outputs.
+ai_concepts|Temperature in LLM generation controls randomness: 0.0 is deterministic (factual), 1.0 is creative; RAG systems typically use 0.2-0.4.
+ai_concepts|Tokens are the basic units LLMs process—roughly 1 token ≈ 0.75 English words. LLM pricing and limits are measured in tokens.
+ai_concepts|Context window is the maximum number of tokens an LLM can process in a single call; Gemini 1.5 Flash supports up to 1 million tokens.
